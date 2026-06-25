@@ -1,0 +1,287 @@
+{
+  "toggles": {
+    "explorer_show_extensions": {
+      "name": "Show file extensions",
+      "category": "Explorer",
+      "keywords": ["explorer", "files", "extensions"],
+      "description": "Always show file extensions in File Explorer.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v HideFileExt /t REG_DWORD /d 0 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v HideFileExt /t REG_DWORD /d 1 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "HideFileExt", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+    "explorer_show_hidden_files": {
+      "name": "Show hidden files",
+      "category": "Explorer",
+      "keywords": ["explorer", "hidden", "folders", "files"],
+      "description": "Display hidden files and folders in File Explorer.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v Hidden /t REG_DWORD /d 1 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v Hidden /t REG_DWORD /d 2 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "Hidden", "enabled_value": 1, "disabled_value": 2 }
+      ]
+    },
+    "explorer_show_system_files": {
+      "name": "Show protected system files",
+      "category": "Explorer",
+      "keywords": ["explorer", "system files", "super hidden"],
+      "description": "Show protected operating system files in File Explorer.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v ShowSuperHidden /t REG_DWORD /d 1 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v ShowSuperHidden /t REG_DWORD /d 0 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ShowSuperHidden", "enabled_value": 1, "disabled_value": 0 }
+      ]
+    },
+    "explorer_open_this_pc": {
+      "name": "Open Explorer to This PC",
+      "category": "Explorer",
+      "keywords": ["explorer", "this pc", "launch"],
+      "description": "Open File Explorer to This PC instead of Quick Access.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v LaunchTo /t REG_DWORD /d 1 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v LaunchTo /t REG_DWORD /d 2 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "LaunchTo", "enabled_value": 1, "disabled_value": 2 }
+      ]
+    },
+    "explorer_item_checkboxes": {
+      "name": "Use item check boxes",
+      "category": "Explorer",
+      "keywords": ["explorer", "checkboxes", "selection"],
+      "description": "Show check boxes when selecting files and folders.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v AutoCheckSelect /t REG_DWORD /d 1 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v AutoCheckSelect /t REG_DWORD /d 0 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "AutoCheckSelect", "enabled_value": 1, "disabled_value": 0 }
+      ]
+    },
+
+    "visual_dark_mode": {
+      "name": "Enable dark mode",
+      "category": "Visual",
+      "keywords": ["dark", "theme", "appearance"],
+      "description": "Switch Windows and apps to the dark theme.",
+      "enable_cmds": [
+        "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v AppsUseLightTheme /t REG_DWORD /d 0 /f",
+        "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v SystemUsesLightTheme /t REG_DWORD /d 0 /f"
+      ],
+      "disable_cmds": [
+        "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v AppsUseLightTheme /t REG_DWORD /d 1 /f",
+        "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v SystemUsesLightTheme /t REG_DWORD /d 1 /f"
+      ],
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "name": "AppsUseLightTheme", "enabled_value": 0, "disabled_value": 1 },
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "name": "SystemUsesLightTheme", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+    "visual_transparency": {
+      "name": "Enable transparency effects",
+      "category": "Visual",
+      "keywords": ["visual", "transparency", "effects"],
+      "description": "Enable transparency across supported Windows surfaces.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v EnableTransparency /t REG_DWORD /d 1 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v EnableTransparency /t REG_DWORD /d 0 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "name": "EnableTransparency", "enabled_value": 1, "disabled_value": 0 }
+      ]
+    },
+    "visual_disable_animations": {
+      "name": "Disable window animations",
+      "category": "Visual",
+      "keywords": ["visual", "animations", "speed"],
+      "description": "Reduce motion by disabling minimize and restore animations.",
+      "enable": "reg add \"HKCU\\Control Panel\\Desktop\\WindowMetrics\" /v MinAnimate /t REG_SZ /d 0 /f",
+      "disable": "reg add \"HKCU\\Control Panel\\Desktop\\WindowMetrics\" /v MinAnimate /t REG_SZ /d 1 /f",
+      "restart_explorer": false,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Control Panel\\Desktop\\WindowMetrics", "name": "MinAnimate", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+    "visual_accent_title_bars": {
+      "name": "Show accent color on title bars",
+      "category": "Visual",
+      "keywords": ["visual", "accent", "color", "title bar"],
+      "description": "Apply the system accent color to title bars and window borders.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\DWM\" /v ColorPrevalence /t REG_DWORD /d 1 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\DWM\" /v ColorPrevalence /t REG_DWORD /d 0 /f",
+      "restart_explorer": false,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\DWM", "name": "ColorPrevalence", "enabled_value": 1, "disabled_value": 0 }
+      ]
+    },
+
+    "taskbar_disable_widgets": {
+      "name": "Disable Windows widgets",
+      "category": "Taskbar",
+      "keywords": ["taskbar", "widgets"],
+      "description": "Remove the Widgets button and background processes from the taskbar.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v TaskbarDa /t REG_DWORD /d 0 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v TaskbarDa /t REG_DWORD /d 1 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarDa", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+    "taskbar_hide_search": {
+      "name": "Hide search from taskbar",
+      "category": "Taskbar",
+      "keywords": ["taskbar", "search"],
+      "description": "Hide the Windows search box or icon from the taskbar.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search\" /v SearchboxTaskbarMode /t REG_DWORD /d 0 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search\" /v SearchboxTaskbarMode /t REG_DWORD /d 1 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Search", "name": "SearchboxTaskbarMode", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+    "taskbar_hide_task_view": {
+      "name": "Hide Task View button",
+      "category": "Taskbar",
+      "keywords": ["taskbar", "task view"],
+      "description": "Remove the Task View button from the taskbar.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v ShowTaskViewButton /t REG_DWORD /d 0 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v ShowTaskViewButton /t REG_DWORD /d 1 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ShowTaskViewButton", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+    "taskbar_hide_chat": {
+      "name": "Hide Chat / Teams icon",
+      "category": "Taskbar",
+      "keywords": ["taskbar", "chat", "teams"],
+      "description": "Hide the Chat / Teams button on supported Windows builds.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v TaskbarMn /t REG_DWORD /d 0 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v TaskbarMn /t REG_DWORD /d 1 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarMn", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+    "taskbar_align_left": {
+      "name": "Align taskbar to the left",
+      "category": "Taskbar",
+      "keywords": ["taskbar", "left", "alignment"],
+      "description": "Move taskbar icons to the left side on Windows 11.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v TaskbarAl /t REG_DWORD /d 0 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v TaskbarAl /t REG_DWORD /d 1 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarAl", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+    "taskbar_show_seconds": {
+      "name": "Show seconds in taskbar clock",
+      "category": "Taskbar",
+      "keywords": ["taskbar", "clock", "seconds"],
+      "description": "Display seconds in the system tray clock on supported builds.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v ShowSecondsInSystemClock /t REG_DWORD /d 1 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" /v ShowSecondsInSystemClock /t REG_DWORD /d 0 /f",
+      "restart_explorer": true,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ShowSecondsInSystemClock", "enabled_value": 1, "disabled_value": 0 }
+      ]
+    },
+
+    "gaming_game_mode": {
+      "name": "Enable Game Mode",
+      "category": "Gaming",
+      "keywords": ["gaming", "game mode", "performance"],
+      "description": "Optimize the PC for gameplay by prioritizing game processes.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\GameBar\" /v AutoGameModeEnabled /t REG_DWORD /d 1 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\GameBar\" /v AutoGameModeEnabled /t REG_DWORD /d 0 /f",
+      "restart_explorer": false,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\GameBar", "name": "AutoGameModeEnabled", "enabled_value": 1, "disabled_value": 0 }
+      ]
+    },
+    "gaming_disable_game_bar": {
+      "name": "Disable Xbox Game Bar",
+      "category": "Gaming",
+      "keywords": ["gaming", "xbox", "game bar", "dvr"],
+      "description": "Disable the Xbox Game Bar and Game DVR background capture.",
+      "enable_cmds": [
+        "reg add \"HKCU\\Software\\Microsoft\\GameBar\" /v AppCaptureEnabled /t REG_DWORD /d 0 /f",
+        "reg add \"HKCU\\System\\GameConfigStore\" /v GameDVR_Enabled /t REG_DWORD /d 0 /f"
+      ],
+      "disable_cmds": [
+        "reg add \"HKCU\\Software\\Microsoft\\GameBar\" /v AppCaptureEnabled /t REG_DWORD /d 1 /f",
+        "reg add \"HKCU\\System\\GameConfigStore\" /v GameDVR_Enabled /t REG_DWORD /d 1 /f"
+      ],
+      "restart_explorer": false,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\GameBar", "name": "AppCaptureEnabled", "enabled_value": 0, "disabled_value": 1 },
+        { "type": "registry", "hive": "HKCU", "path": "System\\GameConfigStore", "name": "GameDVR_Enabled", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+
+    "privacy_disable_personalized_ads": {
+      "name": "Disable personalized ads",
+      "category": "Privacy",
+      "keywords": ["privacy", "ads", "advertising"],
+      "description": "Turn off the advertising ID used for personalized ads.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\" /v Enabled /t REG_DWORD /d 0 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo\" /v Enabled /t REG_DWORD /d 1 /f",
+      "restart_explorer": false,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo", "name": "Enabled", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+    "privacy_disable_tailored_experiences": {
+      "name": "Disable tailored experiences",
+      "category": "Privacy",
+      "keywords": ["privacy", "tailored experiences", "telemetry"],
+      "description": "Disable tailored experiences based on diagnostic data.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\" /v TailoredExperiencesWithDiagnosticDataEnabled /t REG_DWORD /d 0 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Privacy\" /v TailoredExperiencesWithDiagnosticDataEnabled /t REG_DWORD /d 1 /f",
+      "restart_explorer": false,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy", "name": "TailoredExperiencesWithDiagnosticDataEnabled", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+    "privacy_disable_lock_screen_tips": {
+      "name": "Disable lock screen tips",
+      "category": "Privacy",
+      "keywords": ["privacy", "lock screen", "tips"],
+      "description": "Turn off rotating lock screen overlay tips and suggestions.",
+      "enable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v RotatingLockScreenOverlayEnabled /t REG_DWORD /d 0 /f",
+      "disable": "reg add \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" /v RotatingLockScreenOverlayEnabled /t REG_DWORD /d 1 /f",
+      "restart_explorer": false,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "RotatingLockScreenOverlayEnabled", "enabled_value": 0, "disabled_value": 1 }
+      ]
+    },
+
+    "performance_fast_menus": {
+      "name": "Fast menu response",
+      "category": "Performance",
+      "keywords": ["performance", "menus", "delay"],
+      "description": "Reduce menu open delay for a snappier desktop experience.",
+      "enable": "reg add \"HKCU\\Control Panel\\Desktop\" /v MenuShowDelay /t REG_SZ /d 0 /f",
+      "disable": "reg add \"HKCU\\Control Panel\\Desktop\" /v MenuShowDelay /t REG_SZ /d 400 /f",
+      "restart_explorer": false,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Control Panel\\Desktop", "name": "MenuShowDelay", "enabled_value": 0, "disabled_value": 400 }
+      ]
+    },
+    "performance_disable_accessibility_shortcuts": {
+      "name": "Disable Sticky Keys prompt",
+      "category": "Performance",
+      "keywords": ["performance", "sticky keys", "accessibility"],
+      "description": "Prevent Sticky Keys from appearing when Shift is pressed repeatedly.",
+      "enable": "reg add \"HKCU\\Control Panel\\Accessibility\\StickyKeys\" /v Flags /t REG_SZ /d 506 /f",
+      "disable": "reg add \"HKCU\\Control Panel\\Accessibility\\StickyKeys\" /v Flags /t REG_SZ /d 510 /f",
+      "restart_explorer": false,
+      "state_checks": [
+        { "type": "registry", "hive": "HKCU", "path": "Control Panel\\Accessibility\\StickyKeys", "name": "Flags", "enabled_value": 506, "disabled_value": 510 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1736 @@
+<Window x:Class="ReFlow.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ReFlow.ViewModels"
+        xmlns:loc="clr-namespace:ReFlow.Localization"
+        Title="Re-Flow" Width="1400" Height="900" MinWidth="1400" MinHeight="900"
+        Background="Transparent" WindowStartupLocation="CenterScreen"
+        FontFamily="{StaticResource MainFont}"
+        WindowStyle="None" AllowsTransparency="True"
+        Icon="Resources/icon.ico">
+
+    <!-- Custom chrome: enables resize/snap -->
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="44" CornerRadius="12"
+                      GlassFrameThickness="0" ResizeBorderThickness="6" />
+    </WindowChrome.WindowChrome>
+
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <!-- Outer border with rounded corners -->
+    <Border Background="{DynamicResource WindowBackgroundBrush}" CornerRadius="{StaticResource RadiusWindow}" Padding="0" ClipToBounds="True">
+    <Border Background="{DynamicResource BgMainBrush}" CornerRadius="{StaticResource RadiusWindow}" ClipToBounds="True" Effect="{StaticResource FloatingShadow}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ═══ CUSTOM TITLE BAR ═══ -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource TopbarBackgroundBrush}"
+                BorderBrush="{DynamicResource DividerBrush}"
+                BorderThickness="0,0,0,1"
+                CornerRadius="12,12,0,0">
+            <Grid WindowChrome.IsHitTestVisibleInChrome="True">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <Ellipse Width="10" Height="10" Fill="{DynamicResource SuccessBrush}" Margin="0,0,10,0" VerticalAlignment="Center" />
+                    <TextBlock Text="Re-Flow"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               FontSize="13"
+                               FontWeight="Medium"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,4,0" VerticalAlignment="Center">
+                    <Button Style="{StaticResource WindowChromeButton}" Click="BtnMinimize_Click" ToolTip="Minimize"
+                            Content="&#x2015;" />
+                    <Button Style="{StaticResource WindowChromeButton}" Click="BtnMaximize_Click" ToolTip="Maximize"
+                            Content="&#x25A1;" />
+                    <Button Style="{StaticResource WindowChromeCloseButton}" Click="BtnClose_Click" ToolTip="Close"
+                            Content="&#x2715;" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ═══ MAIN CONTENT ═══ -->
+        <Grid Grid.Row="1" Margin="0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- SIDEBAR -->
+        <!-- ═══════════════════════════════════════════ -->
+        <Border x:Name="SidebarShell" Grid.Column="0" Style="{StaticResource SidebarShell}" Margin="0">
+            <DockPanel LastChildFill="True">
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,24" Width="212" Height="42" HorizontalAlignment="Left" ClipToBounds="True">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="42" />
+                        <ColumnDefinition Width="14" />
+                        <ColumnDefinition Width="150" />
+                    </Grid.ColumnDefinitions>
+                    <Button Style="{StaticResource SidebarLogoButton}"
+                            Command="{Binding ToggleSidebarCmd}">
+                        <Image Source="Resources/logo.png" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Button>
+                    <TextBlock Grid.Column="2" Text="Re-Flow" Style="{StaticResource SidebarLogoText}" />
+                </Grid>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,18,0,0" Style="{StaticResource SidebarButtonColumn}">
+                    <RadioButton Style="{StaticResource NavButton}"
+                                 ToolTip="{loc:Tr Nav.Settings}"
+                                 IsChecked="{Binding CurrentPage, Converter={StaticResource NavActive}, ConverterParameter=Config, Mode=OneWay}"
+                                 Command="{Binding NavigateCmd}" CommandParameter="Config">
+                        <Grid Style="{StaticResource SidebarButtonRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="42" />
+                                <ColumnDefinition Width="14" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+                            <Image Source="Resources/nav_settings.png" Style="{StaticResource SidebarNavIcon}" />
+                            <TextBlock Grid.Column="2" Text="{loc:Tr Nav.Settings}" Style="{StaticResource SidebarText}" VerticalAlignment="Center" />
+                        </Grid>
+                    </RadioButton>
+
+                    <Border>
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="{DynamicResource BgCardBrush}" />
+                                <Setter Property="BorderBrush" Value="{DynamicResource DividerBrush}" />
+                                <Setter Property="BorderThickness" Value="1" />
+                                <Setter Property="CornerRadius" Value="{StaticResource RadiusSmall}" />
+                                <Setter Property="Padding" Value="14" />
+                                <Setter Property="Margin" Value="0,8,0,0" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsSidebarCollapsed}" Value="True">
+                                        <Setter Property="Opacity" Value="0" />
+                                        <Setter Property="MaxHeight" Value="0" />
+                                        <Setter Property="Padding" Value="0" />
+                                        <Setter Property="Margin" Value="0" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel>
+                            <DockPanel>
+                                <TextBlock Text="Portable" Foreground="{DynamicResource TextDimBrush}" FontSize="10" FontWeight="SemiBold" />
+                                <Ellipse DockPanel.Dock="Right" Width="8" Height="8" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center" />
+                            </DockPanel>
+                            <TextBlock Text="{Binding WingetStatus}" Foreground="{Binding WingetStatusColor}" FontSize="12" FontWeight="SemiBold" Margin="0,8,0,0" />
+                            <TextBlock Text="{Binding PortableLocation}"
+                                       Foreground="{DynamicResource TextDimBrush}"
+                                       FontSize="10"
+                                       Margin="0,4,0,0"
+                                       TextTrimming="CharacterEllipsis"
+                                       ToolTip="{Binding PortableLocation}" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Style="{StaticResource SidebarButtonColumn}">
+                    <RadioButton Style="{StaticResource NavButton}"
+                                 ToolTip="{loc:Tr Nav.Dashboard}"
+                                 IsChecked="{Binding CurrentPage, Converter={StaticResource NavActive}, ConverterParameter=Dashboard, Mode=OneWay}"
+                                 Command="{Binding NavigateCmd}" CommandParameter="Dashboard">
+                        <Grid Style="{StaticResource SidebarButtonRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="42" />
+                                <ColumnDefinition Width="14" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+                            <Image Source="Resources/nav_dashboard.png" Style="{StaticResource SidebarNavIcon}" />
+                            <TextBlock Grid.Column="2" Text="{loc:Tr Nav.Dashboard}" Style="{StaticResource SidebarText}" VerticalAlignment="Center" />
+                        </Grid>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavButton}"
+                                 ToolTip="{loc:Tr Nav.Install}"
+                                 IsChecked="{Binding CurrentPage, Converter={StaticResource NavActive}, ConverterParameter=Install, Mode=OneWay}"
+                                 Command="{Binding NavigateCmd}" CommandParameter="Install">
+                        <Grid Style="{StaticResource SidebarButtonRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="42" />
+                                <ColumnDefinition Width="14" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+                            <Image Source="Resources/nav_install.png" Style="{StaticResource SidebarNavIcon}" />
+                            <TextBlock Grid.Column="2" Text="{loc:Tr Nav.Install}" Style="{StaticResource SidebarText}" VerticalAlignment="Center" />
+                        </Grid>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavButton}"
+                                 ToolTip="{loc:Tr Nav.Tweaks}"
+                                 IsChecked="{Binding CurrentPage, Converter={StaticResource NavActive}, ConverterParameter=Tweaks, Mode=OneWay}"
+                                 Command="{Binding NavigateCmd}" CommandParameter="Tweaks">
+                        <Grid Style="{StaticResource SidebarButtonRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="42" />
+                                <ColumnDefinition Width="14" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+                            <Image Source="Resources/nav_tweaks.png" Style="{StaticResource SidebarNavIcon}" />
+                            <TextBlock Grid.Column="2" Text="{loc:Tr Nav.Tweaks}" Style="{StaticResource SidebarText}" VerticalAlignment="Center" />
+                        </Grid>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavButton}"
+                                 ToolTip="{loc:Tr Nav.Profiles}"
+                                 IsChecked="{Binding CurrentPage, Converter={StaticResource NavActive}, ConverterParameter=Profiles, Mode=OneWay}"
+                                 Command="{Binding NavigateCmd}" CommandParameter="Profiles">
+                        <Grid Style="{StaticResource SidebarButtonRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="42" />
+                                <ColumnDefinition Width="14" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+                            <Image Source="Resources/nav_profiles.png" Style="{StaticResource SidebarNavIcon}" />
+                            <TextBlock Grid.Column="2" Text="{loc:Tr Nav.Profiles}" Style="{StaticResource SidebarText}" VerticalAlignment="Center" />
+                        </Grid>
+                    </RadioButton>
+                    <RadioButton Style="{StaticResource NavButton}"
+                                 ToolTip="{loc:Tr Nav.System}"
+                                 IsChecked="{Binding CurrentPage, Converter={StaticResource NavActive}, ConverterParameter=System, Mode=OneWay}"
+                                 Command="{Binding NavigateCmd}" CommandParameter="System">
+                        <Grid Style="{StaticResource SidebarButtonRow}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="42" />
+                                <ColumnDefinition Width="14" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+                            <Image Source="Resources/nav_system.png" Style="{StaticResource SidebarNavIcon}" />
+                            <TextBlock Grid.Column="2" Text="{loc:Tr Nav.System}" Style="{StaticResource SidebarText}" VerticalAlignment="Center" />
+                        </Grid>
+                    </RadioButton>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ═══════════════════════════════════════════ -->
+        <!-- CONTENT -->
+        <!-- ═══════════════════════════════════════════ -->
+        <Grid Grid.Column="1" Margin="24,18,20,20">
+
+            <!-- ─── PAGE: DASHBOARD ─── -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=Dashboard}">
+                <StackPanel Margin="{StaticResource PagePadding}">
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2.1*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource SurfaceCard}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Tr Dashboard.Title}" Style="{StaticResource PageTitleText}" />
+                                    <TextBlock Text="{loc:Tr Dashboard.Subtitle}"
+                                               Style="{StaticResource BodySecondaryText}"
+                                               Margin="0,8,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Margin="0,28,0,0">
+                                    <TextBlock Text="{loc:Tr Dashboard.HeroTitle}"
+                                               Style="{StaticResource SectionTitleText}" />
+                                    <TextBlock Text="{loc:Tr Dashboard.HeroBody}"
+                                               Style="{StaticResource BodySecondaryText}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,10,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,30,0,0">
+                                    <Button Style="{StaticResource BtnPrimary}"
+                                            Content="{loc:Tr Dashboard.GoApps}"
+                                            Command="{Binding NavigateCmd}"
+                                            CommandParameter="Install" />
+                                    <Button Style="{StaticResource BtnGhost}"
+                                            Content="{loc:Tr Dashboard.GoTweaks}"
+                                            Margin="10,0,0,0"
+                                            Command="{Binding NavigateCmd}"
+                                            CommandParameter="Tweaks" />
+                                    <Button Style="{StaticResource BtnGhost}"
+                                            Content="{loc:Tr Dashboard.GoHardware}"
+                                            Margin="10,0,0,0"
+                                            Command="{Binding NavigateCmd}"
+                                            CommandParameter="System" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr Dashboard.SystemSnapshot}" Style="{StaticResource SectionTitleText}" />
+                                <Border Style="{StaticResource StatusBadgeSuccess}"
+                                        Margin="0,18,0,14" HorizontalAlignment="Left">
+                                    <TextBlock Text="{loc:Tr Dashboard.Ready}" Foreground="{DynamicResource SuccessForegroundBrush}" Style="{StaticResource BadgeText}" />
+                                </Border>
+
+                                <DockPanel Margin="0,0,0,10">
+                                    <TextBlock Text="{loc:Tr Dashboard.Winget}" Style="{StaticResource BodySecondaryText}" />
+                                    <TextBlock DockPanel.Dock="Right"
+                                               Text="{Binding WingetStatus}"
+                                               Foreground="{Binding WingetStatusColor}"
+                                               FontWeight="SemiBold" />
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,10">
+                                    <TextBlock Text="{loc:Tr Dashboard.ProgramsAvailable}" Style="{StaticResource BodySecondaryText}" />
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Programs.Count}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,10">
+                                    <TextBlock Text="{loc:Tr Dashboard.SelectedToInstall}" Style="{StaticResource BodySecondaryText}" />
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding SelectedCount}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" />
+                                </DockPanel>
+                                <DockPanel Margin="0,0,0,18">
+                                    <TextBlock Text="{loc:Tr Dashboard.Profiles}" Style="{StaticResource BodySecondaryText}" />
+                                    <TextBlock DockPanel.Dock="Right" Text="{Binding Profiles.Count}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" />
+                                </DockPanel>
+
+                                <Border Background="{DynamicResource BgInputBrush}" CornerRadius="{StaticResource RadiusSmall}" Padding="14,12">
+                                    <StackPanel>
+                                        <TextBlock Text="{loc:Tr Dashboard.Portable}" Style="{StaticResource BadgeText}" />
+                                        <TextBlock Text="{Binding PortableLocation}"
+                                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                                   FontSize="11"
+                                                   Margin="0,6,0,0"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.25*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr Dashboard.Presets}" Style="{StaticResource SectionTitleText}" />
+                                <TextBlock Text="{loc:Tr Dashboard.PresetsBody}"
+                                           Style="{StaticResource BodySecondaryText}"
+                                           Margin="0,8,0,18" />
+                                <ItemsControl ItemsSource="{Binding Profiles}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource ListRow}"
+                                                    Padding="16"
+                                                    Margin="0,0,10,10"
+                                                    Width="220">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{Binding Description}"
+                                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                                               FontSize="12"
+                                                               TextWrapping="Wrap"
+                                                               Margin="0,6,0,12" />
+                                                    <Button Style="{StaticResource BtnGhost}"
+                                                            Content="{loc:Tr Profiles.Apply}"
+                                                            Command="{Binding DataContext.ApplyProfileCmd, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                            CommandParameter="{Binding}" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{loc:Tr Dashboard.QuickTweaks}" Style="{StaticResource SectionTitleText}" TextWrapping="Wrap" />
+                                    <Button Grid.Column="2"
+                                            Style="{StaticResource BtnGhost}"
+                                            Content="{loc:Tr Common.Refresh}"
+                                            Padding="12,8"
+                                            Command="{Binding RefreshTweaksCmd}" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding QuickTweakToggles}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource ListRow}"
+                                                    Padding="14"
+                                                    Margin="0,0,0,10">
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <ToggleButton Style="{StaticResource ToggleSwitch}"
+                                                                      IsChecked="{Binding IsActive, Mode=OneWay}"
+                                                                      IsEnabled="False"
+                                                                      Margin="0,0,8,0" />
+                                                        <Button Style="{StaticResource BtnGhost}"
+                                                                Content="{Binding ActionText}"
+                                                                Padding="10,8"
+                                                                Command="{Binding DataContext.ToggleTweakCmd, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                                CommandParameter="{Binding}" />
+                                                    </StackPanel>
+                                                    <StackPanel Margin="0,0,14,0">
+                                                        <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" />
+                                                        <Border HorizontalAlignment="Left" Margin="0,7,0,0">
+                                                            <TextBlock Text="{Binding StateText}" FontSize="10" FontWeight="SemiBold">
+                                                                <TextBlock.Style>
+                                                                    <Style TargetType="TextBlock">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource NeutralForegroundBrush}" />
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                                                <Setter Property="Foreground" Value="{DynamicResource SuccessForegroundBrush}" />
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </TextBlock.Style>
+                                                            </TextBlock>
+                                                            <Border.Style>
+                                                                <Style TargetType="Border" BasedOn="{StaticResource StatusBadgeNeutral}">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                                            <Setter Property="Background" Value="{DynamicResource SuccessSubtleBrush}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </DockPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.25*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{loc:Tr Dashboard.HardwareInfo}" Style="{StaticResource SectionTitleText}" TextWrapping="Wrap" />
+                                    <Button Grid.Column="2" Style="{StaticResource BtnGhost}" Content="{loc:Tr Common.Refresh}"
+                                            Padding="12,8" Command="{Binding RefreshHwCmd}" />
+                                </Grid>
+
+                                <Grid Margin="0,0,0,12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border Grid.Column="0" Background="{DynamicResource BgInputBrush}" CornerRadius="{StaticResource RadiusSmall}" Padding="16">
+                                        <StackPanel>
+                                            <TextBlock Text="CPU" Style="{StaticResource BadgeText}" />
+                                            <TextBlock Text="{Binding HwCpu}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="2" Background="{DynamicResource BgInputBrush}" CornerRadius="{StaticResource RadiusSmall}" Padding="16">
+                                        <StackPanel>
+                                            <TextBlock Text="RAM" Style="{StaticResource BadgeText}" />
+                                            <TextBlock Text="{Binding HwRam}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" />
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="4" Background="{DynamicResource BgInputBrush}" CornerRadius="{StaticResource RadiusSmall}" Padding="16">
+                                        <StackPanel>
+                                            <TextBlock Text="GPU" Style="{StaticResource BadgeText}" />
+                                            <TextBlock Text="{Binding HwGpu}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+
+                                <Border Background="{DynamicResource BgInputBrush}" CornerRadius="{StaticResource RadiusSmall}" Padding="16">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding OsName}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding OsInstallDate}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,4,0,0" />
+                                        <TextBlock Text="{Binding DiskInfo}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,6,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{loc:Tr Dashboard.ActivityLog}" Style="{StaticResource SectionTitleText}" TextWrapping="Wrap" />
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="{DynamicResource SuccessBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="{loc:Tr Common.Live}" Foreground="{DynamicResource SuccessBrush}" Style="{StaticResource BadgeText}" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="{loc:Tr Dashboard.LogsBody}"
+                                           Style="{StaticResource BodySecondaryText}"
+                                           Margin="0,0,0,14" />
+                                <Border Style="{StaticResource ListRow}" Padding="10" MinHeight="260">
+                                    <ListBox ItemsSource="{Binding ConsoleLog}"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Foreground="{DynamicResource TextSecondaryBrush}"
+                                             FontFamily="{StaticResource MonoFont}"
+                                             FontSize="11"
+                                             ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ─── PAGE: INSTALL ─── -->
+            <Grid Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=Install}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="24" />
+                    <ColumnDefinition Width="360" />
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="28,24,0,28">
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{loc:Tr Install.Title}" FontSize="22" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        <Border Grid.Column="2" Style="{StaticResource StatusBadgeAccent}" HorizontalAlignment="Right">
+                            <TextBlock FontSize="12" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold">
+                                <TextBlock.Text><Binding Path="SelectedSummaryText" /></TextBlock.Text>
+                            </TextBlock>
+                        </Border>
+                    </Grid>
+
+                    <!-- ── TAB SWITCHER (3 tabs) ── -->
+                    <Border Style="{StaticResource SegmentedControlHost}" Margin="0,0,0,14" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Content="{loc:Tr Install.TabPrograms}"
+                                         Style="{StaticResource SegmentedTabRadioButton}"
+                                         Margin="0,0,2,0"
+                                         Command="{Binding SwitchTabCmd}"
+                                         CommandParameter="Programs">
+                                <RadioButton.IsChecked>
+                                    <MultiBinding Converter="{StaticResource StringEq}" Mode="OneWay">
+                                        <Binding Path="InstallTab" />
+                                        <Binding Source="Programs" />
+                                    </MultiBinding>
+                                </RadioButton.IsChecked>
+                            </RadioButton>
+                            <RadioButton Content="{loc:Tr Install.TabSystem}"
+                                         Style="{StaticResource SegmentedTabRadioButton}"
+                                         Margin="0,0,2,0"
+                                         Command="{Binding SwitchTabCmd}"
+                                         CommandParameter="System">
+                                <RadioButton.IsChecked>
+                                    <MultiBinding Converter="{StaticResource StringEq}" Mode="OneWay">
+                                        <Binding Path="InstallTab" />
+                                        <Binding Source="System" />
+                                    </MultiBinding>
+                                </RadioButton.IsChecked>
+                            </RadioButton>
+                            <RadioButton Content="{loc:Tr Install.TabConfigs}"
+                                         Style="{StaticResource SegmentedTabRadioButton}"
+                                         Command="{Binding SwitchTabCmd}"
+                                         CommandParameter="Configs">
+                                <RadioButton.IsChecked>
+                                    <MultiBinding Converter="{StaticResource StringEq}" Mode="OneWay">
+                                        <Binding Path="InstallTab" />
+                                        <Binding Source="Configs" />
+                                    </MultiBinding>
+                                </RadioButton.IsChecked>
+                            </RadioButton>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ── SEARCH + FILTERS ── -->
+                    <StackPanel Margin="0,0,0,14">
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" MinWidth="320" />
+                                <ColumnDefinition Width="12" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Search with placeholder -->
+                            <Border Grid.Column="0"
+                                    Background="{StaticResource BgCardBrush}"
+                                    BorderBrush="{StaticResource ControlBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="12,0"
+                                    MinHeight="36">
+                                <Grid>
+                                    <TextBlock Text="{loc:Tr Install.SearchApps}" FontSize="12" Foreground="{StaticResource TextDimBrush}"
+                                               VerticalAlignment="Center" IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding SearchText}" Value="">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBox Background="Transparent" BorderThickness="0"
+                                             Foreground="{StaticResource TextPrimaryBrush}"
+                                             FontFamily="{StaticResource MainFont}" FontSize="12"
+                                             CaretBrush="{StaticResource AccentBrush}" Padding="0,8"
+                                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                </Grid>
+                            </Border>
+
+                            <!-- Select All / Deselect -->
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Style="{StaticResource BtnGhost}" Content="{loc:Tr Common.SelectAll}"
+                                        Command="{Binding SelectAllCmd}" Padding="12,7" FontSize="11" />
+                                <Button Style="{StaticResource BtnGhost}" Content="{loc:Tr Common.Deselect}"
+                                        Command="{Binding DeselectAllCmd}" Padding="12,7" FontSize="11" Margin="6,0,0,0" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Border Background="{StaticResource SurfaceTintBrush}"
+                                BorderBrush="{StaticResource DividerBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource RadiusInput}"
+                                Padding="10">
+                            <StackPanel>
+                                <!-- Category chips -->
+                                <ItemsControl ItemsSource="{Binding Categories}" Margin="0,0,0,8">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <RadioButton Content="{Binding}" Margin="0,0,6,6"
+                                                         Style="{StaticResource FilterChipRadioButton}"
+                                                         Command="{Binding DataContext.FilterCategoryCmd, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                         CommandParameter="{Binding}">
+                                                <RadioButton.IsChecked>
+                                                    <MultiBinding Converter="{StaticResource StringEq}" Mode="OneWay">
+                                                        <Binding />
+                                                        <Binding Path="DataContext.SelectedCategory" RelativeSource="{RelativeSource AncestorType=Window}" />
+                                                    </MultiBinding>
+                                                </RadioButton.IsChecked>
+                                            </RadioButton>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <!-- Method chips -->
+                                <ItemsControl ItemsSource="{Binding Methods}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <RadioButton Content="{Binding}" Margin="0,0,6,0"
+                                                         Style="{StaticResource FilterChipRadioButton}"
+                                                         Command="{Binding DataContext.FilterMethodCmd, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                         CommandParameter="{Binding}">
+                                                <RadioButton.IsChecked>
+                                                    <MultiBinding Converter="{StaticResource StringEq}" Mode="OneWay">
+                                                        <Binding />
+                                                        <Binding Path="DataContext.SelectedMethod" RelativeSource="{RelativeSource AncestorType=Window}" />
+                                                    </MultiBinding>
+                                                </RadioButton.IsChecked>
+                                            </RadioButton>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ── TABLE HEADER ── -->
+                    <Grid Margin="16,0,16,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="28" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="70" />
+                            <ColumnDefinition Width="70" />
+                            <ColumnDefinition Width="200" />
+                            <ColumnDefinition Width="50" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="1" Text="{loc:Tr Common.Application}" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextDimBrush}" />
+                        <TextBlock Grid.Column="2" Text="{loc:Tr Common.Method}" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Grid.Column="3" Text="{loc:Tr Common.Size}" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Grid.Column="4" Text="{loc:Tr Common.InstallPath}" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Grid.Column="5" Text="{loc:Tr Common.Status}" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextDimBrush}" HorizontalAlignment="Center" />
+                    </Grid>
+
+                    <!-- ── PROGRAMS TABLE ── -->
+                    <ItemsControl ItemsSource="{Binding FilteredPrograms}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="12,10" Margin="0,0,0,6">
+                                    <Border.Style>
+                                        <Style TargetType="Border" BasedOn="{StaticResource ListRow}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                    <Setter Property="Background" Value="{StaticResource SurfaceTintBrush}" />
+                                                    <Setter Property="BorderBrush" Value="{StaticResource AccentDimStrongBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="28" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="70" />
+                                            <ColumnDefinition Width="70" />
+                                            <ColumnDefinition Width="200" />
+                                            <ColumnDefinition Width="50" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Checkbox -->
+                                        <CheckBox Grid.Column="0" Style="{StaticResource ModernCheckBox}"
+                                                  IsChecked="{Binding IsSelected}" VerticalAlignment="Center" />
+
+                                        <!-- App name + desc -->
+                                        <DockPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,8,0">
+                                            <Border Width="30" Height="30" Background="{StaticResource AccentDimBrush}"
+                                                    CornerRadius="6" Margin="0,0,10,0">
+                                                <TextBlock Text="{Binding Name[0]}" FontWeight="Bold" FontSize="12"
+                                                            Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            </Border>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="Medium"
+                                                           Foreground="{StaticResource TextPrimaryBrush}" />
+                                                <TextBlock Text="{Binding Description}" FontSize="10"
+                                                           Foreground="{StaticResource TextDimBrush}" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </DockPanel>
+
+                                        <!-- Method badge -->
+                                        <Border Grid.Column="2" Style="{StaticResource StatusBadgeNeutral}"
+                                                HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Method}" FontSize="10" FontWeight="Medium"
+                                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                                       HorizontalAlignment="Center" />
+                                        </Border>
+
+                                        <!-- Size -->
+                                        <TextBlock Grid.Column="3" Text="{Binding Size}" FontSize="12"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+
+                                        <!-- Per-program install path -->
+                                        <DockPanel Grid.Column="4" VerticalAlignment="Center">
+                                            <Button DockPanel.Dock="Right"
+                                                    Style="{StaticResource BtnGhost}"
+                                                    Content="..."
+                                                    Width="32"
+                                                    Height="30"
+                                                    Padding="0"
+                                                    FontSize="12"
+                                                    FontWeight="Bold"
+                                                    Margin="4,0,0,0"
+                                                    ToolTip="Choose install path"
+                                                    Command="{Binding DataContext.BrowseProgramPathCmd, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}" />
+                                            <TextBox Style="{StaticResource DarkTextBox}"
+                                                     Text="{Binding InstallPath, UpdateSourceTrigger=PropertyChanged}"
+                                                     FontSize="11" Padding="8,6" />
+                                        </DockPanel>
+
+                                        <!-- Status -->
+                                            <TextBlock Grid.Column="5" Text="{Binding Status}" FontSize="11"
+                                                   Foreground="{StaticResource TextDimBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                </StackPanel>
+                </ScrollViewer>
+
+                <!-- Sticky install workflow panel -->
+                <Border Style="{StaticResource Card}"
+                        Grid.Column="2"
+                        VerticalAlignment="Stretch"
+                        Margin="0,24,28,28"
+                        Padding="22">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="16" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="16" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="16" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0">
+                            <TextBlock Text="Install Panel"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}" />
+                            <TextBlock Text="{Binding SelectedSummaryText}"
+                                       FontSize="12"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       Margin="0,4,0,14" />
+                            <TextBlock Text="{Binding InstallStatus}"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="0,0,0,8" />
+                            <ProgressBar Style="{StaticResource SlimProgress}"
+                                         Value="{Binding InstallProgress}"
+                                         Maximum="1" />
+                        </StackPanel>
+
+                        <Border Grid.Row="2"
+                                Background="{StaticResource SurfaceTintBrush}"
+                                BorderBrush="{StaticResource DividerBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource RadiusInput}"
+                                Padding="12">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <DockPanel>
+                                    <TextBlock Text="Выбранные приложения"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimaryBrush}" />
+                                    <Border DockPanel.Dock="Right"
+                                            Style="{StaticResource StatusBadgeAccent}"
+                                            Padding="8,3">
+                                        <TextBlock Text="{Binding SelectedCount}"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="{StaticResource AccentBrush}" />
+                                    </Border>
+                                </DockPanel>
+
+                                <TextBlock Grid.Row="2"
+                                           Text="Ничего не выбрано. Отметьте приложения слева."
+                                           FontSize="12"
+                                           Foreground="{StaticResource TextDimBrush}"
+                                           TextWrapping="Wrap">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedCount}" Value="0">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+
+                                <ItemsControl Grid.Row="2"
+                                              ItemsSource="{Binding SelectedPrograms}">
+                                    <ItemsControl.Style>
+                                        <Style TargetType="ItemsControl">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedCount}" Value="0">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </ItemsControl.Style>
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <DockPanel Margin="0,0,0,8">
+                                                <Border Width="26"
+                                                        Height="26"
+                                                        Background="{StaticResource AccentDimBrush}"
+                                                        CornerRadius="8"
+                                                        Margin="0,0,9,0">
+                                                    <TextBlock Text="{Binding Name[0]}"
+                                                               FontSize="11"
+                                                               FontWeight="Bold"
+                                                               Foreground="{StaticResource AccentBrush}"
+                                                               HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center" />
+                                                </Border>
+                                                <TextBlock Text="{Binding Name}"
+                                                           FontSize="12"
+                                                           FontWeight="SemiBold"
+                                                           Foreground="{StaticResource TextPrimaryBrush}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           VerticalAlignment="Center" />
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Row="4"
+                                Background="{StaticResource BgInputBrush}"
+                                BorderBrush="{StaticResource DividerBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{StaticResource RadiusInput}"
+                                Padding="12">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="10" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+                                <DockPanel>
+                                    <TextBlock Text="Журнал установки"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="{StaticResource TextPrimaryBrush}" />
+                                    <Button DockPanel.Dock="Right"
+                                            Style="{StaticResource BtnGhost}"
+                                            Content="Очистить"
+                                            Padding="9,4"
+                                            FontSize="11"
+                                            Command="{Binding ClearLogCmd}" />
+                                </DockPanel>
+                                <ListBox Grid.Row="2"
+                                         ItemsSource="{Binding ConsoleLog}"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="{StaticResource TextSecondaryBrush}"
+                                         FontFamily="{StaticResource MonoFont}"
+                                         FontSize="10"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" />
+                            </Grid>
+                        </Border>
+
+                        <DockPanel Grid.Row="6">
+                            <Button Style="{StaticResource BtnGhost}"
+                                    Content="{loc:Tr Common.Cancel}"
+                                    Command="{Binding DeselectAllCmd}" />
+                            <Button DockPanel.Dock="Right"
+                                    Style="{StaticResource BtnPrimary}"
+                                    HorizontalAlignment="Right"
+                                    Command="{Binding InstallCmd}">
+                                <TextBlock>
+                                    <TextBlock.Text><Binding Path="InstallButtonText" /></TextBlock.Text>
+                                </TextBlock>
+                            </Button>
+                        </DockPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- ─── PAGE: TWEAKS ─── -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=Tweaks}">
+                <StackPanel Margin="28,24,28,28">
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{loc:Tr Tweaks.Title}" FontSize="22" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                        <Button Grid.Column="2" Style="{StaticResource BtnGhost}" Content="{loc:Tr Common.RefreshAll}"
+                                Command="{Binding RefreshTweaksCmd}" Padding="14,7" FontSize="12" HorizontalAlignment="Right" />
+                    </Grid>
+                    <TextBlock Text="{loc:Tr Tweaks.Subtitle}"
+                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" Margin="0,0,0,18" />
+
+                    <Border Style="{StaticResource SurfaceCard}" Padding="18" Margin="0,0,0,14">
+                        <StackPanel>
+                            <Border Background="{StaticResource BgCardBrush}"
+                                    BorderBrush="{StaticResource ControlBorderBrush}" BorderThickness="1"
+                                    CornerRadius="8" Padding="12,0" Margin="0,0,0,12">
+                                <Grid>
+                                    <TextBlock Text="{loc:Tr Tweaks.SearchPlaceholder}" FontSize="12" Foreground="{StaticResource TextDimBrush}"
+                                               VerticalAlignment="Center" IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding TweakSearchText}" Value="">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBox Background="Transparent" BorderThickness="0"
+                                             Foreground="{StaticResource TextPrimaryBrush}"
+                                             FontFamily="{StaticResource MainFont}" FontSize="12"
+                                             CaretBrush="{StaticResource AccentBrush}" Padding="0,7"
+                                             Text="{Binding TweakSearchText, UpdateSourceTrigger=PropertyChanged}" />
+                                </Grid>
+                            </Border>
+
+                            <ItemsControl ItemsSource="{Binding TweakCategories}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <RadioButton Content="{Binding Label}" Margin="0,0,6,6"
+                                                     Style="{StaticResource FilterChipRadioButton}"
+                                                     Command="{Binding DataContext.FilterTweakCategoryCmd, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                     CommandParameter="{Binding Key}">
+                                            <RadioButton.IsChecked>
+                                                <MultiBinding Converter="{StaticResource StringEq}" Mode="OneWay">
+                                                    <Binding Path="Key" />
+                                                    <Binding Path="DataContext.SelectedTweakCategory" RelativeSource="{RelativeSource AncestorType=Window}" />
+                                                </MultiBinding>
+                                            </RadioButton.IsChecked>
+                                        </RadioButton>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <ItemsControl ItemsSource="{Binding FilteredTweakToggles}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource ListRow}" Padding="18,16" Margin="0,0,0,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="200" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Grid.Column="0" Margin="0,0,18,0">
+                                            <DockPanel Margin="0,0,0,8">
+                                                <Border Style="{StaticResource StatusBadgeAccent}" Margin="0,0,8,0">
+                                                    <TextBlock Text="{Binding CategoryText}" FontSize="10" FontWeight="SemiBold"
+                                                                Foreground="{StaticResource AccentBrush}" />
+                                                </Border>
+                                                <Border HorizontalAlignment="Left">
+                                                    <Border.Style>
+                                                        <Style TargetType="Border" BasedOn="{StaticResource StatusBadgeNeutral}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                                    <Setter Property="Background" Value="{DynamicResource SuccessSubtleBrush}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </Border.Style>
+                                                    <TextBlock Text="{Binding StateText}" FontSize="10" FontWeight="SemiBold">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="{DynamicResource NeutralForegroundBrush}" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource SuccessForegroundBrush}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Border>
+                                            </DockPanel>
+
+                                            <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold"
+                                                       Foreground="{StaticResource TextPrimaryBrush}" />
+                                            <TextBlock Text="{Binding Description}" FontSize="12"
+                                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,8"
+                                                       TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding MetaText}" FontSize="11"
+                                                       Foreground="{StaticResource TextDimBrush}" />
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <ToggleButton Style="{StaticResource ToggleSwitch}"
+                                                          IsChecked="{Binding IsActive, Mode=OneWay}"
+                                                          IsEnabled="False"
+                                                          HorizontalAlignment="Right" Margin="0,0,0,10" />
+                                            <Button Style="{StaticResource BtnGhost}"
+                                                    Content="{Binding ActionText}"
+                                                    MinWidth="140"
+                                                    HorizontalAlignment="Right"
+                                                    Command="{Binding DataContext.ToggleTweakCmd, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Border Style="{StaticResource ListRow}" Padding="16,12" Margin="0,10,0,0">
+                        <TextBlock Text="{loc:Tr Tweaks.Info}"
+                                   FontSize="12" Foreground="{StaticResource TextDimBrush}" TextWrapping="Wrap" />
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ─── PAGE: PROFILES ─── -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=Profiles}">
+                <StackPanel Margin="28,24,28,28">
+                    <TextBlock Text="{loc:Tr Profiles.Title}" FontSize="22" FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,4" />
+                    <TextBlock Text="{loc:Tr Profiles.Subtitle}"
+                               Foreground="{StaticResource TextSecondaryBrush}" FontSize="13" Margin="0,0,0,20" />
+
+                    <ItemsControl ItemsSource="{Binding Profiles}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="3" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource ProfileCard}">
+                                    <StackPanel>
+                                        <Border Width="48" Height="48" Background="{StaticResource AccentDimBrush}"
+                                                CornerRadius="10" HorizontalAlignment="Center" Margin="0,0,0,14">
+                                            <TextBlock Text="{Binding Name[0]}" FontSize="20" FontWeight="Bold"
+                                                       Foreground="{StaticResource AccentBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                                   HorizontalAlignment="Center" Margin="0,0,0,4" />
+                                        <TextBlock Text="{Binding Description}" FontSize="11"
+                                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                                   TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,16" />
+                                        <Border Style="{StaticResource StatusBadgeNeutral}" HorizontalAlignment="Center" Margin="0,0,0,14">
+                                            <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource NeutralForegroundBrush}">
+                                                <TextBlock.Text>
+                                                    <Binding Path="Commands.Count" StringFormat="{}{0} changes" />
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                        </Border>
+                                        <Button Style="{StaticResource BtnGhost}" Content="{loc:Tr Profiles.Apply}"
+                                                HorizontalAlignment="Stretch"
+                                                Command="{Binding DataContext.ApplyProfileCmd, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                CommandParameter="{Binding}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ─── PAGE: CONFIG ─── -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=Config}">
+                <StackPanel Margin="28,24,28,28">
+                    <TextBlock Text="{loc:Tr Config.Title}" Style="{StaticResource PageTitleText}" />
+                    <TextBlock Text="{loc:Tr Config.SettingsIntro}" Style="{StaticResource BodySecondaryText}" Margin="0,8,0,20" />
+
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="300" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Style="{StaticResource SurfaceCard}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="24" />
+                                    <ColumnDefinition Width="160" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Tr Common.Theme}" Style="{StaticResource SectionTitleText}" />
+                                    <TextBlock Text="{loc:Tr Config.SettingsIntro}" Style="{StaticResource BodySecondaryText}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="{loc:Tr Common.Language}" Foreground="{DynamicResource TextDimBrush}" FontSize="11" Margin="0,0,0,6" />
+                                    <ComboBox Style="{StaticResource ModernComboBox}"
+                                              Margin="0,0,0,14"
+                                              ItemsSource="{Binding LanguageOptions}"
+                                              DisplayMemberPath="Name"
+                                              SelectedValuePath="Code"
+                                              SelectedValue="{Binding SelectedLanguage, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{loc:Tr Common.Theme}" Foreground="{DynamicResource TextDimBrush}" FontSize="11" Margin="0,0,0,6" />
+                                    <ComboBox Style="{StaticResource ModernComboBox}"
+                                              ItemsSource="{Binding ThemeOptions}"
+                                              DisplayMemberPath="Name"
+                                              SelectedValuePath="Code"
+                                              SelectedValue="{Binding SelectedTheme, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr Dashboard.Portable}" Style="{StaticResource SectionTitleText}" />
+                                <TextBlock Text="{Binding PortableLocation}" Style="{StaticResource BodySecondaryText}" Margin="0,6,0,14" TextWrapping="Wrap" />
+
+                                <Border Style="{StaticResource StatusBadgeNeutral}" Padding="12">
+                                    <StackPanel>
+                                        <TextBlock Text="winget" Foreground="{DynamicResource TextDimBrush}" FontSize="10" />
+                                        <TextBlock Text="{Binding WingetStatus}" Foreground="{Binding WingetStatusColor}" FontSize="13" FontWeight="SemiBold" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Tab switcher -->
+                    <Border Style="{StaticResource SegmentedControlHost}" Margin="0,0,0,16" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton Content="{loc:Tr Config.TabPrograms}"
+                                         Style="{StaticResource SegmentedTabRadioButton}"
+                                         Margin="0,0,2,0"
+                                         Command="{Binding SwitchSettingsTabCmd}"
+                                         CommandParameter="Programs">
+                                <RadioButton.IsChecked>
+                                    <MultiBinding Converter="{StaticResource StringEq}" Mode="OneWay">
+                                        <Binding Path="SettingsTab" />
+                                        <Binding Source="Programs" />
+                                    </MultiBinding>
+                                </RadioButton.IsChecked>
+                            </RadioButton>
+                            <RadioButton Content="{loc:Tr Config.TabProfiles}"
+                                         Style="{StaticResource SegmentedTabRadioButton}"
+                                         Command="{Binding SwitchSettingsTabCmd}"
+                                         CommandParameter="Profiles">
+                                <RadioButton.IsChecked>
+                                    <MultiBinding Converter="{StaticResource StringEq}" Mode="OneWay">
+                                        <Binding Path="SettingsTab" />
+                                        <Binding Source="Profiles" />
+                                    </MultiBinding>
+                                </RadioButton.IsChecked>
+                            </RadioButton>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ═══ PROGRAMS TAB ═══ -->
+                    <StackPanel Visibility="{Binding SettingsTab, Converter={StaticResource PageVis}, ConverterParameter=Programs}">
+                        <!-- Add program form (top) -->
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr Config.AddNewProgram}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" /><ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="*" /><ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="130" /><ColumnDefinition Width="12" />
+                                        <ColumnDefinition Width="104" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{loc:Tr Common.Name}" Style="{StaticResource FieldLabelText}" />
+                                        <TextBox Style="{StaticResource DarkTextBox}" FontSize="12" Padding="10,7"
+                                                 Text="{Binding NewProgName, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{loc:Tr Config.ProgramId}" Style="{StaticResource FieldLabelText}" />
+                                        <TextBox Style="{StaticResource DarkTextBox}" FontSize="12" Padding="10,7"
+                                                 Text="{Binding NewProgId, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="{loc:Tr Common.Category}" Style="{StaticResource FieldLabelText}" />
+                                        <TextBox Style="{StaticResource DarkTextBox}" FontSize="12" Padding="10,7"
+                                                 Text="{Binding NewProgCat, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <Button Grid.Column="6" Style="{StaticResource BtnPrimary}" Content="{loc:Tr Config.Add}"
+                                            Command="{Binding AddProgramCmd}" Padding="14,9" FontSize="12" VerticalAlignment="Bottom" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Programs list (compact) -->
+                        <Border Style="{StaticResource Card}" Padding="6" MaxHeight="420">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{Binding Programs}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource ListRow}" Padding="14,9" Margin="0,0,0,6">
+                                                <DockPanel>
+                                                    <Button DockPanel.Dock="Right" Style="{StaticResource BtnDanger}" Content="&#x2715;"
+                                                            HorizontalAlignment="Right" FontSize="13" Padding="8,4"
+                                                            ToolTip="Remove"
+                                                            Command="{Binding DataContext.RemoveProgramCmd, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                            CommandParameter="{Binding}" />
+                                                    <StackPanel VerticalAlignment="Center">
+                                                        <TextBlock FontSize="12" Foreground="{StaticResource TextPrimaryBrush}">
+                                                            <Run Text="{Binding Name, Mode=OneWay}" FontWeight="Medium" />
+                                                            <Run Text=" — " Foreground="{StaticResource TextDimBrush}" />
+                                                            <Run Text="{Binding Id, Mode=OneWay}" Foreground="{StaticResource TextDimBrush}" FontSize="11" FontFamily="{StaticResource MonoFont}" />
+                                                            <Run Text=" [" Foreground="{StaticResource TextDimBrush}" FontSize="10" /><Run Text="{Binding Method, Mode=OneWay}" Foreground="{StaticResource NeutralForegroundBrush}" FontSize="10" FontWeight="SemiBold" /><Run Text="]" Foreground="{StaticResource TextDimBrush}" FontSize="10" />
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                </DockPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- ═══ PROFILES TAB ═══ -->
+                    <StackPanel Visibility="{Binding SettingsTab, Converter={StaticResource PageVis}, ConverterParameter=Profiles}">
+                        <!-- Add profile form -->
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr Config.AddNewProfile}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,12" />
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" /><ColumnDefinition Width="12" /><ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{loc:Tr Config.ProfileName}" Style="{StaticResource FieldLabelText}" />
+                                        <TextBox Style="{StaticResource DarkTextBox}" FontSize="12" Padding="10,7"
+                                                 Text="{Binding NewProfName, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{loc:Tr Common.Description}" Style="{StaticResource FieldLabelText}" />
+                                        <TextBox Style="{StaticResource DarkTextBox}" FontSize="12" Padding="10,7"
+                                                 Text="{Binding NewProfDesc, UpdateSourceTrigger=PropertyChanged}" />
+                                    </StackPanel>
+                                </Grid>
+                                <TextBlock Text="{loc:Tr Config.OneCommandPerLine}" Style="{StaticResource FieldLabelText}" />
+                                <TextBox Style="{StaticResource DarkTextBox}" AcceptsReturn="True" Height="70"
+                                         TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="11"
+                                         Text="{Binding NewProfCmds, UpdateSourceTrigger=PropertyChanged}" />
+                                <Button Style="{StaticResource BtnPrimary}" Content="{loc:Tr Config.AddProfile}"
+                                        Command="{Binding AddProfileCmd}" HorizontalAlignment="Left" Margin="0,12,0,0" Padding="18,9" FontSize="12" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Profiles list -->
+                        <Border Style="{StaticResource Card}" Padding="6" MaxHeight="350">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <ItemsControl ItemsSource="{Binding Profiles}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Style="{StaticResource ListRow}" Padding="14,10" Margin="0,0,0,6">
+                                                <DockPanel>
+                                                    <Button DockPanel.Dock="Right" Style="{StaticResource BtnDanger}" Content="&#x2715;"
+                                                            HorizontalAlignment="Right" FontSize="13" Padding="8,4"
+                                                            ToolTip="Remove"
+                                                            Command="{Binding DataContext.RemoveProfileCmd, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                            CommandParameter="{Binding}" />
+                                                    <StackPanel VerticalAlignment="Center">
+                                                        <TextBlock FontSize="13" FontWeight="Medium" Foreground="{StaticResource TextPrimaryBrush}"
+                                                                   Text="{Binding Name}" />
+                                                        <TextBlock FontSize="11" Foreground="{StaticResource TextDimBrush}">
+                                                            <Run Text="{Binding Description, Mode=OneWay}" />
+                                                            <Run Text=" — " />
+                                                            <Run Text="{Binding Commands.Count, Mode=OneWay, StringFormat='{}{0} commands'}" Foreground="{StaticResource NeutralForegroundBrush}" FontWeight="SemiBold" />
+                                                        </TextBlock>
+                                                    </StackPanel>
+                                                </DockPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ─── PAGE: SYSTEM ─── -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto"
+                          Visibility="{Binding CurrentPage, Converter={StaticResource PageVis}, ConverterParameter=System}">
+                <StackPanel Margin="28,24,28,28">
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{loc:Tr System.Title}" FontSize="22" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" />
+                        <Button Grid.Column="2" Style="{StaticResource BtnGhost}" Content="{loc:Tr Common.RefreshAll}"
+                                Command="{Binding RefreshSystemCmd}" Padding="14,7" FontSize="12" HorizontalAlignment="Right" />
+                    </Grid>
+
+                    <!-- Row 1: OS Info + Uptime/Load -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr System.OperatingSystem}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,14" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                                        <RowDefinition /><RowDefinition />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{loc:Tr System.Windows}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SysOsVersion}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{loc:Tr System.Architecture}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SysArch}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{loc:Tr System.Build}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SysBuild}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="{loc:Tr System.Installed}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SysInstallDate}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="{loc:Tr System.Computer}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SysComputerName}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="5" Grid.Column="0" Text="{loc:Tr System.User}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SysUserName}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr System.SystemLoad}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,14" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                                        <RowDefinition /><RowDefinition />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{loc:Tr System.Uptime}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SysUptime}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{loc:Tr System.CpuUsage}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SysCpuUsage}" FontSize="12" Foreground="{StaticResource AccentBrush}" FontWeight="Medium" Margin="0,3" />
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{loc:Tr System.RamUsage}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SysRamUsage}" FontSize="12" Foreground="{StaticResource AccentBrush}" FontWeight="Medium" Margin="0,3" />
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="{loc:Tr System.Processes}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SysProcessCount}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="{loc:Tr System.Threads}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SysThreadCount}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="5" Grid.Column="0" Text="{loc:Tr System.BootMode}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SysBootMode}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Row 2: Hardware + Storage -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr System.Hardware}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,14" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                                        <RowDefinition /><RowDefinition />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{loc:Tr System.Cpu}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SysCpu}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{loc:Tr System.CpuCores}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SysCpuCores}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{loc:Tr System.Ram}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SysRamTotal}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="{loc:Tr System.Gpu}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SysGpu}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="{loc:Tr System.Motherboard}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SysMotherboard}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Row="5" Grid.Column="0" Text="{loc:Tr System.Bios}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SysBios}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" TextTrimming="CharacterEllipsis" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr System.Storage}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,14" />
+                                <ItemsControl ItemsSource="{Binding SysDisks}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{StaticResource BgInputBrush}" CornerRadius="8"
+                                                    Padding="14,10" Margin="0,0,0,6">
+                                                <DockPanel>
+                                                    <TextBlock DockPanel.Dock="Right" Text="{Binding}" FontSize="12"
+                                                               Foreground="{StaticResource TextSecondaryBrush}" />
+                                                </DockPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Row 3: Network + Dependencies -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr System.Network}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,14" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                                        <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="{loc:Tr System.Adapter}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SysNetAdapter}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="{loc:Tr System.LocalIp}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SysLocalIp}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="{loc:Tr System.PublicIp}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SysPublicIp}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="{loc:Tr System.Gateway}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SysGateway}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="{loc:Tr System.Dns}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SysDns}" FontSize="12" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="5" Grid.Column="0" Text="{loc:Tr System.LinkSpeed}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SysLinkSpeed}" FontSize="12" Foreground="{StaticResource AccentBrush}" FontWeight="Medium" Margin="0,3" />
+                                    <TextBlock Grid.Row="6" Grid.Column="0" Text="{loc:Tr System.Download}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding SysNetDown}" FontSize="12" Foreground="{StaticResource AccentBrush}" FontWeight="Medium" Margin="0,3" />
+                                    <TextBlock Grid.Row="7" Grid.Column="0" Text="{loc:Tr System.Upload}" FontSize="12" Foreground="{StaticResource TextDimBrush}" Margin="0,3" />
+                                    <TextBlock Grid.Row="7" Grid.Column="1" Text="{Binding SysNetUp}" FontSize="12" Foreground="{StaticResource AccentBrush}" FontWeight="Medium" Margin="0,3" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr System.Dependencies}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}" Margin="0,0,0,14" />
+                                <ItemsControl ItemsSource="{Binding SysDeps}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" FontSize="12" Margin="0,4"
+                                                       Foreground="{StaticResource TextSecondaryBrush}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!-- CONFIRM OVERLAY -->
+            <!-- ═══════════════════════════════════════════ -->
+            <Grid Visibility="{Binding ShowOverlay, Converter={StaticResource BoolVis}}">
+                <Border Background="{StaticResource BgOverlayBrush}">
+                    <Border.InputBindings>
+                        <MouseBinding Gesture="LeftClick" Command="{Binding CancelOverlayCmd}" />
+                    </Border.InputBindings>
+                </Border>
+
+                <Border Width="420"
+                        Style="{StaticResource Card}"
+                        Padding="32"
+                        VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Effect="{StaticResource FloatingShadow}">
+                    <Border.RenderTransform>
+                        <TranslateTransform x:Name="OverlaySlide" Y="0" />
+                    </Border.RenderTransform>
+                    <Border.Triggers>
+                        <EventTrigger RoutedEvent="Border.Loaded">
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetName="OverlaySlide"
+                                                     Storyboard.TargetProperty="Y"
+                                                     From="50" To="0" Duration="0:0:0.25">
+                                        <DoubleAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                                     From="0" To="1" Duration="0:0:0.2" />
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Border.Triggers>
+
+                    <StackPanel>
+                        <Border Width="52" Height="52" Background="{StaticResource AccentDimBrush}"
+                                CornerRadius="8" HorizontalAlignment="Center" Margin="0,0,0,16">
+                            <TextBlock Text="&#x2713;" FontSize="22" FontWeight="Bold" Foreground="{StaticResource AccentBrush}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+
+                        <TextBlock Text="{loc:Tr Overlay.Title}" FontSize="18" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                        <TextBlock TextAlignment="Center" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,0,20">
+                            <Run Text="{loc:Tr Overlay.Applying}" /><Run Text="{Binding PendingProfile.Name, FallbackValue=''}" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" />
+                            <Run Text="{loc:Tr Overlay.WillModify}" /><LineBreak /><Run Text="{loc:Tr Overlay.SystemLevelSettings}" />
+                        </TextBlock>
+
+                        <Border Style="{StaticResource ListRow}" Padding="16,12" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Tr Overlay.PlannedChanges}" FontSize="10" FontWeight="SemiBold"
+                                           Foreground="{StaticResource AccentBrush}" Margin="0,0,0,8" />
+                                <ItemsControl ItemsSource="{Binding PendingChanges}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,2">
+                                                <Run Text="&#x2022;  " Foreground="{StaticResource TextDimBrush}" /><Run Text="{Binding Mode=OneWay}" />
+                                            </TextBlock>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" /><ColumnDefinition Width="10" /><ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Style="{StaticResource BtnGhost}" Content="{loc:Tr Common.Cancel}"
+                                    Command="{Binding CancelOverlayCmd}" Height="42" />
+                            <Button Grid.Column="2" Style="{StaticResource BtnPrimary}" Content="{loc:Tr Common.Apply}"
+                                    Command="{Binding ConfirmProfileCmd}" Height="42" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </Grid>
+        </Grid>
+
+    <!-- ═══ LOADING SPLASH SCREEN ═══ -->
+    <Grid Grid.Row="0" Grid.RowSpan="2" Visibility="{Binding IsLoading, Converter={StaticResource BoolVis}}" Panel.ZIndex="100">
+        <Border Background="{StaticResource BgMainBrush}" CornerRadius="10">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <!-- Butterfly logo -->
+                <Image Source="Resources/logo.png" Width="72" Height="72" HorizontalAlignment="Center"
+                       RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,0,24">
+                    <Image.RenderTransform>
+                        <ScaleTransform x:Name="LogoPulse" ScaleX="1" ScaleY="1" CenterX="36" CenterY="36" />
+                    </Image.RenderTransform>
+                    <Image.Triggers>
+                        <EventTrigger RoutedEvent="Image.Loaded">
+                            <BeginStoryboard>
+                                <Storyboard RepeatBehavior="Forever" AutoReverse="True">
+                                    <DoubleAnimation Storyboard.TargetName="LogoPulse"
+                                                     Storyboard.TargetProperty="ScaleX"
+                                                     From="1" To="1.08" Duration="0:0:0.8">
+                                        <DoubleAnimation.EasingFunction>
+                                            <SineEase EasingMode="EaseInOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                    <DoubleAnimation Storyboard.TargetName="LogoPulse"
+                                                     Storyboard.TargetProperty="ScaleY"
+                                                     From="1" To="1.08" Duration="0:0:0.8">
+                                        <DoubleAnimation.EasingFunction>
+                                            <SineEase EasingMode="EaseInOut" />
+                                        </DoubleAnimation.EasingFunction>
+                                    </DoubleAnimation>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </EventTrigger>
+                    </Image.Triggers>
+                </Image>
+
+                <!-- App name -->
+                <TextBlock Text="Re-Flow" FontSize="28" FontWeight="SemiBold"
+                           Foreground="{StaticResource TextPrimaryBrush}"
+                           HorizontalAlignment="Center" Margin="0,0,0,6" />
+                <TextBlock Text="{loc:Tr Loading.Subtitle}" FontSize="12"
+                           Foreground="{StaticResource TextDimBrush}"
+                           HorizontalAlignment="Center" Margin="0,0,0,32" />
+
+                <!-- Progress bar -->
+                <Border Width="280" Height="3" Background="{StaticResource BorderBrush}" CornerRadius="2"
+                        Margin="0,0,0,12">
+                    <Border Background="{StaticResource AccentBrush}" CornerRadius="2"
+                            HorizontalAlignment="Left"
+                            Width="{Binding LoadingProgress, Converter={StaticResource ProgressWidth}}" />
+                </Border>
+
+                <!-- Status text -->
+                <TextBlock Text="{Binding LoadingStatus}" FontSize="12"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           HorizontalAlignment="Center" />
+            </StackPanel>
+        </Border>
+    </Grid>
+
+    </Grid>
+    </Border>
+    </Border>
+</Window>

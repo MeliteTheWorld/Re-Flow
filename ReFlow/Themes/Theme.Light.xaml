@@ -1,0 +1,130 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="WindowBackground">#FFF6F5FB</Color>
+    <Color x:Key="ShellBackground">#FFF8F7FD</Color>
+    <Color x:Key="SidebarBackground">#FFF2EEFC</Color>
+    <Color x:Key="TopbarBackground">#FFF9F8FE</Color>
+    <Color x:Key="CardBackground">#FFFFFFFF</Color>
+    <Color x:Key="CardRaisedBackground">#FFFCFAFF</Color>
+    <Color x:Key="InputBackground">#FFF4F0FD</Color>
+    <Color x:Key="InputHover">#FFEFE9FC</Color>
+    <Color x:Key="SurfaceTint">#FFF2EDFF</Color>
+    <Color x:Key="OverlayBackground">#A6F0ECFA</Color>
+    <Color x:Key="Divider">#FFE9E4F3</Color>
+    <Color x:Key="Border">#FFE4DDF1</Color>
+    <Color x:Key="BorderStrong">#FFD4CBE8</Color>
+    <Color x:Key="ControlBorder">#FFD9D1EB</Color>
+    <Color x:Key="ControlBorderStrong">#FFC7BCED</Color>
+    <Color x:Key="Accent">#FF7C5CFF</Color>
+    <Color x:Key="AccentHover">#FF6947F5</Color>
+    <Color x:Key="AccentPressed">#FF5B3AE8</Color>
+    <Color x:Key="AccentMuted">#FFEDE7FF</Color>
+    <Color x:Key="AccentMutedStrong">#FFE1D6FF</Color>
+    <Color x:Key="TextPrimary">#FF171327</Color>
+    <Color x:Key="TextSecondary">#FF58536D</Color>
+    <Color x:Key="TextDim">#FF756E88</Color>
+    <Color x:Key="TextDisabled">#FFA59DB8</Color>
+    <Color x:Key="IconPrimary">#FF5B43D6</Color>
+    <Color x:Key="IconSecondary">#FF746B93</Color>
+    <Color x:Key="IconMuted">#FF958DAF</Color>
+    <Color x:Key="IconDisabled">#FFBBB4CD</Color>
+    <Color x:Key="FocusRing">#667C5CFF</Color>
+    <Color x:Key="Success">#FF2FA878</Color>
+    <Color x:Key="SuccessSubtle">#FFE7F7F0</Color>
+    <Color x:Key="SuccessForeground">#FF187A55</Color>
+    <Color x:Key="Warning">#FFCC8C2E</Color>
+    <Color x:Key="WarningSubtle">#FFFFF3D8</Color>
+    <Color x:Key="WarningForeground">#FF94620F</Color>
+    <Color x:Key="Error">#FFE05B6B</Color>
+    <Color x:Key="DangerSubtle">#FFFFE8EE</Color>
+    <Color x:Key="DangerForeground">#FFC93F57</Color>
+    <Color x:Key="NeutralSubtle">#FFF2EFF8</Color>
+    <Color x:Key="NeutralForeground">#FF625A78</Color>
+    <Color x:Key="RowHover">#FFFAF8FF</Color>
+    <Color x:Key="SidebarItemForeground">#FF534D66</Color>
+    <Color x:Key="SidebarItemActiveForeground">#FF5237D7</Color>
+    <Color x:Key="ChipBackground">#FFF9F7FD</Color>
+    <Color x:Key="ChipHover">#FFF1EBFF</Color>
+    <Color x:Key="ChipActive">#FF7C5CFF</Color>
+    <Color x:Key="ChipBorder">#FFDCD3F0</Color>
+    <Color x:Key="ChipText">#FF66607D</Color>
+    <Color x:Key="ChipActiveText">#FFFFFFFF</Color>
+    <Color x:Key="ScrollbarTrack">#FFF1ECFB</Color>
+    <Color x:Key="ScrollbarThumb">#FFC8B8F1</Color>
+    <Color x:Key="ScrollbarThumbHover">#FFAE99EA</Color>
+    <Color x:Key="ScrollbarThumbPressed">#FF957DE0</Color>
+    <Color x:Key="ComboPopupBackground">#FFFFFFFF</Color>
+    <Color x:Key="ComboPopupBorder">#FFDCD2F0</Color>
+    <Color x:Key="ComboItemHover">#FFF2ECFF</Color>
+    <Color x:Key="ComboItemSelected">#FFE7DEFF</Color>
+
+    <SolidColorBrush x:Key="BgMainBrush" Color="{StaticResource ShellBackground}" />
+    <SolidColorBrush x:Key="BgSidebarBrush" Color="{StaticResource SidebarBackground}" />
+    <SolidColorBrush x:Key="BgCardBrush" Color="{StaticResource CardBackground}" />
+    <SolidColorBrush x:Key="BgCardHoverBrush" Color="{StaticResource CardRaisedBackground}" />
+    <SolidColorBrush x:Key="BgInputBrush" Color="{StaticResource InputBackground}" />
+    <SolidColorBrush x:Key="BgInputHoverBrush" Color="{StaticResource InputHover}" />
+    <SolidColorBrush x:Key="BgOverlayBrush" Color="{StaticResource OverlayBackground}" />
+    <SolidColorBrush x:Key="SurfaceTintBrush" Color="{StaticResource SurfaceTint}" />
+    <SolidColorBrush x:Key="DividerBrush" Color="{StaticResource Divider}" />
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource Border}" />
+    <SolidColorBrush x:Key="BorderLightBrush" Color="{StaticResource BorderStrong}" />
+    <SolidColorBrush x:Key="ControlBorderBrush" Color="{StaticResource ControlBorder}" />
+    <SolidColorBrush x:Key="ControlBorderStrongBrush" Color="{StaticResource ControlBorderStrong}" />
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource Accent}" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHover}" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressed}" />
+    <SolidColorBrush x:Key="AccentDimBrush" Color="{StaticResource AccentMuted}" />
+    <SolidColorBrush x:Key="AccentDimStrongBrush" Color="{StaticResource AccentMutedStrong}" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimary}" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondary}" />
+    <SolidColorBrush x:Key="TextDimBrush" Color="{StaticResource TextDim}" />
+    <SolidColorBrush x:Key="TextDisabledBrush" Color="{StaticResource TextDisabled}" />
+    <SolidColorBrush x:Key="IconPrimaryBrush" Color="{StaticResource IconPrimary}" />
+    <SolidColorBrush x:Key="IconSecondaryBrush" Color="{StaticResource IconSecondary}" />
+    <SolidColorBrush x:Key="IconMutedBrush" Color="{StaticResource IconMuted}" />
+    <SolidColorBrush x:Key="IconDisabledBrush" Color="{StaticResource IconDisabled}" />
+    <SolidColorBrush x:Key="FocusRingBrush" Color="{StaticResource FocusRing}" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource Success}" />
+    <SolidColorBrush x:Key="SuccessSubtleBrush" Color="{StaticResource SuccessSubtle}" />
+    <SolidColorBrush x:Key="SuccessForegroundBrush" Color="{StaticResource SuccessForeground}" />
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource Warning}" />
+    <SolidColorBrush x:Key="WarningSubtleBrush" Color="{StaticResource WarningSubtle}" />
+    <SolidColorBrush x:Key="WarningForegroundBrush" Color="{StaticResource WarningForeground}" />
+    <SolidColorBrush x:Key="ErrorBrush" Color="{StaticResource Error}" />
+    <SolidColorBrush x:Key="DangerSubtleBrush" Color="{StaticResource DangerSubtle}" />
+    <SolidColorBrush x:Key="DangerForegroundBrush" Color="{StaticResource DangerForeground}" />
+    <SolidColorBrush x:Key="NeutralSubtleBrush" Color="{StaticResource NeutralSubtle}" />
+    <SolidColorBrush x:Key="NeutralForegroundBrush" Color="{StaticResource NeutralForeground}" />
+    <SolidColorBrush x:Key="RowHoverBrush" Color="{StaticResource RowHover}" />
+
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="{StaticResource WindowBackground}" />
+    <SolidColorBrush x:Key="ShellBackgroundBrush" Color="{StaticResource ShellBackground}" />
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="{StaticResource SidebarBackground}" />
+    <SolidColorBrush x:Key="TopbarBackgroundBrush" Color="{StaticResource TopbarBackground}" />
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="{StaticResource CardBackground}" />
+    <SolidColorBrush x:Key="CardRaisedBackgroundBrush" Color="{StaticResource CardRaisedBackground}" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="{StaticResource InputBackground}" />
+    <SolidColorBrush x:Key="SidebarSelectionBrush" Color="{StaticResource AccentMutedStrong}" />
+    <SolidColorBrush x:Key="SidebarHoverBrush" Color="{StaticResource AccentMuted}" />
+    <SolidColorBrush x:Key="SidebarItemForegroundBrush" Color="{StaticResource SidebarItemForeground}" />
+    <SolidColorBrush x:Key="SidebarItemActiveForegroundBrush" Color="{StaticResource SidebarItemActiveForeground}" />
+    <SolidColorBrush x:Key="ChipBackgroundBrush" Color="{StaticResource ChipBackground}" />
+    <SolidColorBrush x:Key="ChipHoverBrush" Color="{StaticResource ChipHover}" />
+    <SolidColorBrush x:Key="ChipActiveBrush" Color="{StaticResource ChipActive}" />
+    <SolidColorBrush x:Key="ChipBorderBrush" Color="{StaticResource ChipBorder}" />
+    <SolidColorBrush x:Key="ChipTextBrush" Color="{StaticResource ChipText}" />
+    <SolidColorBrush x:Key="ChipActiveTextBrush" Color="{StaticResource ChipActiveText}" />
+    <SolidColorBrush x:Key="ScrollbarTrackBrush" Color="{StaticResource ScrollbarTrack}" />
+    <SolidColorBrush x:Key="ScrollbarThumbBrush" Color="{StaticResource ScrollbarThumb}" />
+    <SolidColorBrush x:Key="ScrollbarThumbHoverBrush" Color="{StaticResource ScrollbarThumbHover}" />
+    <SolidColorBrush x:Key="ScrollbarThumbPressedBrush" Color="{StaticResource ScrollbarThumbPressed}" />
+    <SolidColorBrush x:Key="ComboPopupBackgroundBrush" Color="{StaticResource ComboPopupBackground}" />
+    <SolidColorBrush x:Key="ComboPopupBorderBrush" Color="{StaticResource ComboPopupBorder}" />
+    <SolidColorBrush x:Key="ComboItemHoverBrush" Color="{StaticResource ComboItemHover}" />
+    <SolidColorBrush x:Key="ComboItemSelectedBrush" Color="{StaticResource ComboItemSelected}" />
+    <SolidColorBrush x:Key="WindowControlHoverBrush" Color="#FFEFE8FF" />
+    <SolidColorBrush x:Key="WindowControlCloseHoverBrush" Color="#FFFDE8ED" />
+
+</ResourceDictionary>

@@ -1,0 +1,261 @@
+{
+    "Google Chrome": {
+        "id": "Google.Chrome",
+        "description": "Fast, secure web browser by Google.",
+        "size": "92 MB",
+        "category": "Browsers",
+        "method": "winget"
+    },
+    "Firefox": {
+        "id": "Mozilla.Firefox",
+        "description": "Fast, private web browser from Mozilla.",
+        "size": "55 MB",
+        "category": "Browsers",
+        "method": "winget"
+    },
+    "Brave Browser": {
+        "id": "Brave.Brave",
+        "description": "Privacy-focused browser with built-in ad blocker.",
+        "size": "110 MB",
+        "category": "Browsers",
+        "method": "winget"
+    },
+    "Opera GX": {
+        "id": "Opera.OperaGX",
+        "description": "Gaming browser with CPU/RAM/Network limiters.",
+        "size": "120 MB",
+        "category": "Browsers",
+        "method": "winget"
+    },
+    "Discord": {
+        "id": "Discord.Discord",
+        "description": "Voice, video and text chat for communities.",
+        "size": "78 MB",
+        "category": "Communication",
+        "method": "winget"
+    },
+    "Telegram Desktop": {
+        "id": "Telegram.TelegramDesktop",
+        "description": "Cloud-based messaging with focus on security.",
+        "size": "44 MB",
+        "category": "Communication",
+        "method": "winget"
+    },
+    "Zoom": {
+        "id": "Zoom.Zoom",
+        "description": "Video conferencing and online meetings.",
+        "size": "90 MB",
+        "category": "Communication",
+        "method": "winget"
+    },
+    "Slack": {
+        "id": "SlackTechnologies.Slack",
+        "description": "Business messaging and collaboration platform.",
+        "size": "120 MB",
+        "category": "Communication",
+        "method": "winget"
+    },
+    "Steam": {
+        "id": "Valve.Steam",
+        "description": "The ultimate gaming platform.",
+        "size": "2 MB",
+        "category": "Gaming",
+        "method": "winget"
+    },
+    "Epic Games Launcher": {
+        "id": "EpicGames.EpicGamesLauncher",
+        "description": "Game store and launcher by Epic Games.",
+        "size": "45 MB",
+        "category": "Gaming",
+        "method": "winget"
+    },
+    "GOG Galaxy": {
+        "id": "GOG.Galaxy",
+        "description": "DRM-free gaming platform.",
+        "size": "95 MB",
+        "category": "Gaming",
+        "method": "winget"
+    },
+    "Visual Studio Code": {
+        "id": "Microsoft.VisualStudioCode",
+        "description": "Lightweight but powerful code editor.",
+        "size": "105 MB",
+        "category": "Development",
+        "method": "winget"
+    },
+    "Git": {
+        "id": "Git.Git",
+        "description": "Distributed version control system.",
+        "size": "55 MB",
+        "category": "Development",
+        "method": "winget"
+    },
+    "Node.js LTS": {
+        "id": "OpenJS.NodeJS.LTS",
+        "description": "JavaScript runtime for server-side development.",
+        "size": "30 MB",
+        "category": "Development",
+        "method": "winget"
+    },
+    "Python 3": {
+        "id": "Python.Python.3.12",
+        "description": "Popular programming language for everything.",
+        "size": "40 MB",
+        "category": "Development",
+        "method": "winget"
+    },
+    "JetBrains Toolbox": {
+        "id": "JetBrains.Toolbox",
+        "description": "Manage all JetBrains IDEs from one app.",
+        "size": "70 MB",
+        "category": "Development",
+        "method": "winget"
+    },
+    "Docker Desktop": {
+        "id": "Docker.DockerDesktop",
+        "description": "Containerization platform for developers.",
+        "size": "550 MB",
+        "category": "Development",
+        "method": "winget"
+    },
+    "Notepad++": {
+        "id": "Notepad++.Notepad++",
+        "description": "Free source code editor for Windows.",
+        "size": "5 MB",
+        "category": "Productivity",
+        "method": "winget"
+    },
+    "OBS Studio": {
+        "id": "OBSProject.OBSStudio",
+        "description": "Free software for recording and streaming.",
+        "size": "120 MB",
+        "category": "Productivity",
+        "method": "winget"
+    },
+    "ShareX": {
+        "id": "ShareX.ShareX",
+        "description": "Advanced screenshot and screen recording tool.",
+        "size": "15 MB",
+        "category": "Productivity",
+        "method": "winget"
+    },
+    "Notion": {
+        "id": "Notion.Notion",
+        "description": "All-in-one workspace for notes and docs.",
+        "size": "85 MB",
+        "category": "Productivity",
+        "method": "winget"
+    },
+    "7-Zip": {
+        "id": "7zip.7zip",
+        "description": "Free file archiver with high compression ratio.",
+        "size": "2 MB",
+        "category": "Utilities",
+        "method": "winget"
+    },
+    "WinRAR": {
+        "id": "RARLab.WinRAR",
+        "description": "Powerful archive manager and RAR creator.",
+        "size": "4 MB",
+        "category": "Utilities",
+        "method": "winget"
+    },
+    "VLC Media Player": {
+        "id": "VideoLAN.VLC",
+        "description": "Free cross-platform multimedia player.",
+        "size": "42 MB",
+        "category": "Media",
+        "method": "winget"
+    },
+    "qBittorrent": {
+        "id": "qBittorrent.qBittorrent",
+        "description": "Free and open-source BitTorrent client.",
+        "size": "30 MB",
+        "category": "Utilities",
+        "method": "winget"
+    },
+    "Everything": {
+        "id": "voidtools.Everything",
+        "description": "Instant file search for Windows.",
+        "size": "2 MB",
+        "category": "Utilities",
+        "method": "winget"
+    },
+    "PowerToys": {
+        "id": "Microsoft.PowerToys",
+        "description": "Windows power-user utilities by Microsoft.",
+        "size": "50 MB",
+        "category": "Utilities",
+        "method": "winget"
+    },
+    "TreeSize Free": {
+        "id": "JAMSoftware.TreeSize.Free",
+        "description": "Disk space manager and analyzer.",
+        "size": "10 MB",
+        "category": "Utilities",
+        "method": "winget"
+    },
+    "Spotify": {
+        "id": "Spotify.Spotify",
+        "description": "Music streaming service.",
+        "size": "120 MB",
+        "category": "Media",
+        "method": "winget"
+    },
+    "GIMP": {
+        "id": "GIMP.GIMP",
+        "description": "Free and open-source image editor.",
+        "size": "230 MB",
+        "category": "Media",
+        "method": "winget"
+    },
+    "Audacity": {
+        "id": "Audacity.Audacity",
+        "description": "Free, open-source audio editor.",
+        "size": "35 MB",
+        "category": "Media",
+        "method": "winget"
+    },
+    "HandBrake": {
+        "id": "HandBrake.HandBrake",
+        "description": "Open-source video transcoder.",
+        "size": "20 MB",
+        "category": "Media",
+        "method": "winget"
+    },
+    "NVIDIA GeForce Experience": {
+        "id": "geforce-experience",
+        "description": "GPU driver updates and game optimization.",
+        "size": "120 MB",
+        "category": "Drivers",
+        "method": "choco"
+    },
+    "DirectX Runtime": {
+        "id": "directx",
+        "description": "Microsoft DirectX libraries for gaming.",
+        "size": "95 MB",
+        "category": "Drivers",
+        "method": "choco"
+    },
+    ".NET Desktop Runtime 8": {
+        "id": "Microsoft.DotNet.DesktopRuntime.8",
+        "description": "Runtime for .NET 8 desktop applications.",
+        "size": "55 MB",
+        "category": "Runtimes",
+        "method": "winget"
+    },
+    "Visual C++ Redistributable": {
+        "id": "Microsoft.VCRedist.2015+.x64",
+        "description": "Microsoft Visual C++ 2015-2022 runtime package (x64).",
+        "size": "70 MB",
+        "category": "Runtimes",
+        "method": "winget"
+    },
+    "Java Runtime (JRE)": {
+        "id": "Oracle.JavaRuntimeEnvironment",
+        "description": "Java Runtime Environment for applications.",
+        "size": "60 MB",
+        "category": "Runtimes",
+        "method": "winget"
+    }
+}
